@@ -5,8 +5,10 @@ import { OverviewEntry } from "@/components/solar-system/OverviewEntry";
 import { SolarSystemScene } from "@/components/solar-system/SolarSystemScene";
 import { SolarSystemJourney } from "@/components/solar-system/SolarSystemJourney";
 
+const JOURNEY_HREF = "/#solar-system-journey";
+
 const navigationItems = [
-  { label: "Explore", href: "#explore" },
+  { label: "Explore", href: JOURNEY_HREF },
   { label: "Overview", href: "/?mode=overview" },
   { label: "About", href: "#about" },
 ] as const;
@@ -51,7 +53,6 @@ export default function Home() {
 
       <section
         className="relative flex min-h-svh flex-col px-5 pb-7 pt-24 sm:px-8 sm:pb-9 lg:grid lg:grid-rows-[1fr_auto] lg:px-12 lg:pb-10 lg:pt-28 xl:px-16"
-        id="explore"
       >
         <div
           className="absolute right-[-18vw] top-16 h-[45svh] w-[124vw] sm:right-[-8vw] sm:h-[50svh] sm:w-[108vw] lg:inset-y-0 lg:right-[-6vw] lg:top-0 lg:h-full lg:w-[64vw] xl:right-[-4vw] xl:w-[62vw]"
@@ -82,7 +83,7 @@ export default function Home() {
 
           <a
             className="pointer-events-auto mt-7 inline-flex min-h-12 items-center justify-center gap-4 rounded-full bg-white px-6 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#080a0e] transition-colors duration-300 hover:bg-sky-100 focus-visible:bg-sky-100 sm:px-7 lg:mt-9"
-            href="#solar-system-journey"
+            href={JOURNEY_HREF}
           >
             Begin Exploration
             <span aria-hidden="true">→</span>

@@ -19,6 +19,7 @@ interface PlanetProps {
   position?: Vector3Tuple;
   visualScale?: number;
   autoRotate?: boolean;
+  rotationSpeed?: number;
   selected?: boolean;
   onHover?: (planet: CelestialBody | null) => void;
   onSelect?: (planet: CelestialBody) => void;
@@ -35,6 +36,7 @@ const DEFAULT_FALLBACK_MATERIAL: FallbackMaterial = {
   emissive: "#050609",
   emissiveIntensity: 0.01,
 };
+const CLICK_DRAG_THRESHOLD_PX = 4;
 
 const FALLBACK_MATERIALS: Partial<Record<string, FallbackMaterial>> = {
   mercury: { roughness: 0.96, emissive: "#1a1816", emissiveIntensity: 0.02 },
@@ -64,6 +66,7 @@ export function Planet({
   position = [0, 0, 0],
   visualScale = 1,
   autoRotate = true,
+  rotationSpeed = planet.visual.rotationSpeed,
   selected = false,
   onHover,
   onSelect,
@@ -79,8 +82,8 @@ export function Planet({
   const emphasisScale = selected ? 1.24 : isHovered ? 1.1 : 1;
 
   useFrame((_, delta) => {
-    if (planetRef.current && autoRotate) {
-      planetRef.current.rotation.y += delta * planet.visual.rotationSpeed;
+    if (planetRef.current && autoRotate && rotationSpeed !== 0) {
+      planetRef.current.rotation.y += delta * rotationSpeed;
     }
   });
 
@@ -94,7 +97,10 @@ export function Planet({
         <mesh
           onClick={(event) => {
             event.stopPropagation();
-            onSelect?.(planet);
+
+            if (event.delta <= CLICK_DRAG_THRESHOLD_PX) {
+              onSelect?.(planet);
+            }
           }}
           onPointerOut={(event) => {
             setIsHovered(false);

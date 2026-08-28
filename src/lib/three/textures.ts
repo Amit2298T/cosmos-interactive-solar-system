@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
 import { useTexture } from "@react-three/drei";
 import { SRGBColorSpace, type Texture, TextureLoader } from "three";
-
-export const CELESTIAL_TEXTURE_PATHS = {
-  sun: {
-    color: "/textures/sun/sun_color_2k.jpg",
-  },
-  earth: {
-    day: "/textures/earth/earth_day_2k.jpg",
-  },
-} as const;
+import {
+  CELESTIAL_TEXTURE_PATHS,
+  MOON_COLOR_TEXTURES,
+  PLANET_PRIMARY_COLOR_TEXTURES,
+} from "@/lib/three/texturePaths";
 
 const AVAILABLE_COLOR_TEXTURES = new Set<string>([
-  CELESTIAL_TEXTURE_PATHS.earth.day,
+  ...Object.values(PLANET_PRIMARY_COLOR_TEXTURES),
+  ...Object.values(MOON_COLOR_TEXTURES),
+  CELESTIAL_TEXTURE_PATHS.earth.nasaDay,
+  CELESTIAL_TEXTURE_PATHS.venus.surface,
+  CELESTIAL_TEXTURE_PATHS.saturn.rings,
+  CELESTIAL_TEXTURE_PATHS.space.milkyWay,
 ]);
 const optionalTextureLoader = new TextureLoader();
 const optionalTextureCache = new Map<string, Promise<Texture | null>>();
@@ -25,6 +26,13 @@ function configureColorTexture(texture: Texture) {
 export function useEarthDayTexture() {
   return useTexture(
     CELESTIAL_TEXTURE_PATHS.earth.day,
+    configureColorTexture,
+  );
+}
+
+export function useMilkyWayTexture() {
+  return useTexture(
+    CELESTIAL_TEXTURE_PATHS.space.milkyWay,
     configureColorTexture,
   );
 }

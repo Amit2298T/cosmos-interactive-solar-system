@@ -1,11 +1,26 @@
 import Link from "next/link";
 import { PLANETS } from "@/data/planets";
 import type { CelestialBody } from "@/types/celestial";
+import {
+  SIMULATION_SPEEDS,
+  type SimulationSpeed,
+} from "@/types/simulation";
 
 interface SolarSystemOverviewUIProps {
   selectedBody: CelestialBody | null;
   onSelectBody: (body: CelestialBody) => void;
+  onResetView: () => void;
+  onSimulationSpeedChange: (speed: SimulationSpeed) => void;
+  reducedMotion: boolean;
+  simulationSpeed: SimulationSpeed;
 }
+
+const SIMULATION_SPEED_LABELS: Record<SimulationSpeed, string> = {
+  0: "Pause",
+  1: "1×",
+  10: "10×",
+  100: "100×",
+};
 
 function formatDistanceFromSun(distanceKm: number | null) {
   if (distanceKm === null) {
@@ -23,6 +38,10 @@ function formatDistanceFromSun(distanceKm: number | null) {
 export function SolarSystemOverviewUI({
   selectedBody,
   onSelectBody,
+  onResetView,
+  onSimulationSpeedChange,
+  reducedMotion,
+  simulationSpeed,
 }: SolarSystemOverviewUIProps) {
   return (
     <div className="pointer-events-none absolute inset-0 z-10 flex flex-col px-5 py-6 text-white sm:px-8 sm:py-8 lg:px-12 lg:py-10 xl:px-16">
@@ -82,9 +101,53 @@ export function SolarSystemOverviewUI({
       </div>
 
       <div className="mt-auto flex flex-col items-stretch gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-5">
-        <p className="pb-1 text-[0.58rem] font-medium uppercase tracking-[0.2em] text-slate-400 sm:text-[0.65rem]">
+        <div className="flex flex-wrap items-end gap-x-4 gap-y-2 sm:block">
+          <p className="pb-1 text-[0.58rem] font-medium uppercase tracking-[0.2em] text-slate-400 sm:text-[0.65rem]">
           01 Star <span className="px-1 text-sky-300/60">•</span> 08 Planets
-        </p>
+          </p>
+          <div className="pointer-events-auto flex flex-wrap items-start gap-2 sm:mt-3">
+            <div
+              className={`inline-flex border border-white/10 bg-[#030407]/70 backdrop-blur-sm ${
+                reducedMotion ? "opacity-45" : ""
+              }`}
+              aria-label="Simulation speed"
+              role="group"
+            >
+              {SIMULATION_SPEEDS.map((speed) => {
+                const selected = simulationSpeed === speed;
+
+                return (
+                  <button
+                    className={`min-h-11 min-w-11 border-r border-white/10 px-2.5 text-[0.56rem] font-semibold uppercase tracking-[0.12em] transition-colors last:border-r-0 sm:px-3 ${
+                      selected
+                        ? "bg-sky-300/12 text-sky-200"
+                        : "text-white/45 hover:bg-white/5 hover:text-white/75"
+                    } disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-white/45`}
+                    aria-pressed={selected}
+                    disabled={reducedMotion}
+                    key={speed}
+                    onClick={() => onSimulationSpeedChange(speed)}
+                    type="button"
+                  >
+                    {SIMULATION_SPEED_LABELS[speed]}
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              className="min-h-11 border border-white/10 bg-[#030407]/70 px-3 text-[0.56rem] font-semibold uppercase tracking-[0.12em] text-white/45 backdrop-blur-sm transition-colors hover:bg-white/5 hover:text-white/75 focus-visible:text-white"
+              onClick={onResetView}
+              type="button"
+            >
+              Reset View
+            </button>
+            {reducedMotion ? (
+              <p className="basis-full text-[0.5rem] font-medium uppercase tracking-[0.14em] text-sky-300/55">
+                Reduced motion active
+              </p>
+            ) : null}
+          </div>
+        </div>
 
         {selectedBody ? (
           <aside

@@ -209,12 +209,14 @@ export function Sun({
   return (
     <group ref={sunRef} position={position}>
       <SunSurface radius={radius} reducedMotion={reducedMotion} />
-      <pointLight
-        color="#ffd6a0"
-        intensity={lightIntensity}
-        distance={40}
-        decay={2}
-      />
+      {lightIntensity > 0 ? (
+        <pointLight
+          color="#ffd6a0"
+          intensity={lightIntensity}
+          distance={40}
+          decay={2}
+        />
+      ) : null}
     </group>
   );
 }

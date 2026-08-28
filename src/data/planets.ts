@@ -1,4 +1,8 @@
 import type { CelestialBody } from "@/types/celestial";
+import {
+  CELESTIAL_TEXTURE_PATHS,
+  PLANET_PRIMARY_COLOR_TEXTURES,
+} from "@/lib/three/texturePaths";
 
 export const PLANETS = [
   {
@@ -29,7 +33,7 @@ export const PLANETS = [
       rotationSpeed: 0.08,
       axialTiltDeg: 0.034,
       colorFallback: "#8f8a82",
-      texture: "/textures/mercury/mercury_color_2k.jpg",
+      texture: PLANET_PRIMARY_COLOR_TEXTURES.mercury,
     },
   },
   {
@@ -60,7 +64,7 @@ export const PLANETS = [
       rotationSpeed: -0.03,
       axialTiltDeg: 177.4,
       colorFallback: "#c8a66a",
-      texture: "/textures/venus/venus_color_2k.jpg",
+      texture: PLANET_PRIMARY_COLOR_TEXTURES.venus,
     },
   },
   {
@@ -91,7 +95,7 @@ export const PLANETS = [
       rotationSpeed: 0.12,
       axialTiltDeg: 23.44,
       colorFallback: "#315f73",
-      texture: "/textures/earth/earth_day_2k.jpg",
+      texture: PLANET_PRIMARY_COLOR_TEXTURES.earth,
     },
   },
   {
@@ -122,7 +126,7 @@ export const PLANETS = [
       rotationSpeed: 0.11,
       axialTiltDeg: 25.19,
       colorFallback: "#a94f32",
-      texture: "/textures/mars/mars_color_2k.jpg",
+      texture: PLANET_PRIMARY_COLOR_TEXTURES.mars,
     },
   },
   {
@@ -153,7 +157,7 @@ export const PLANETS = [
       rotationSpeed: 0.24,
       axialTiltDeg: 3.13,
       colorFallback: "#b88b65",
-      texture: "/textures/jupiter/jupiter_color_2k.jpg",
+      texture: PLANET_PRIMARY_COLOR_TEXTURES.jupiter,
     },
   },
   {
@@ -184,9 +188,9 @@ export const PLANETS = [
       rotationSpeed: 0.21,
       axialTiltDeg: 26.73,
       colorFallback: "#d0b47b",
-      texture: "/textures/saturn/saturn_color_2k.jpg",
+      texture: PLANET_PRIMARY_COLOR_TEXTURES.saturn,
       hasRings: true,
-      ringTexture: "/textures/saturn/saturn_ring_2k.png",
+      ringTexture: CELESTIAL_TEXTURE_PATHS.saturn.rings,
     },
   },
   {
@@ -217,7 +221,7 @@ export const PLANETS = [
       rotationSpeed: -0.07,
       axialTiltDeg: 97.77,
       colorFallback: "#83bcc4",
-      texture: "/textures/uranus/uranus_color_2k.jpg",
+      texture: PLANET_PRIMARY_COLOR_TEXTURES.uranus,
     },
   },
   {
@@ -248,7 +252,7 @@ export const PLANETS = [
       rotationSpeed: 0.14,
       axialTiltDeg: 28.32,
       colorFallback: "#355da8",
-      texture: "/textures/neptune/neptune_color_2k.jpg",
+      texture: PLANET_PRIMARY_COLOR_TEXTURES.neptune,
     },
   },
 ] as const satisfies readonly CelestialBody[];

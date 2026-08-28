@@ -1,9 +1,18 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { PlanetFacts } from "@/components/planet/PlanetFacts";
+import { PlanetMoons } from "@/components/planet/PlanetMoons";
 import { PlanetNavigation } from "@/components/planet/PlanetNavigation";
 import { PlanetStats } from "@/components/planet/PlanetStats";
+import { PlanetStructureInfo } from "@/components/planet/PlanetStructureInfo";
+import { PlanetViewModeControl } from "@/components/planet/PlanetViewModeControl";
 import { PlanetViewer } from "@/components/planet/PlanetViewer";
+import { getPlanetStructure } from "@/data/planetStructures";
+import { hasImportantMoons } from "@/data/moons";
 import type { CelestialBody } from "@/types/celestial";
+import type { PlanetViewMode } from "@/types/planetView";
 
 interface PlanetDetailPageProps {
   planet: CelestialBody;
@@ -21,6 +30,10 @@ const PLANET_SUBTITLES: Record<string, string> = {
 };
 
 export function PlanetDetailPage({ planet }: PlanetDetailPageProps) {
+  const [viewMode, setViewMode] = useState<PlanetViewMode>("surface");
+  const hasMoons = hasImportantMoons(planet.slug);
+  const structure = getPlanetStructure(planet.slug);
+
   return (
     <main className="min-h-svh bg-[#030407] text-white">
       <header className="flex items-center justify-between px-5 py-6 sm:px-8 lg:px-12 xl:px-16">
@@ -41,7 +54,14 @@ export function PlanetDetailPage({ planet }: PlanetDetailPageProps) {
 
       <div className="grid lg:grid-cols-[minmax(0,3fr)_minmax(23rem,2fr)]">
         <section className="relative border-y border-white/8 lg:sticky lg:top-0 lg:h-[calc(100svh-5.75rem)] lg:border-r lg:border-b-0">
-          <PlanetViewer planet={planet} />
+          <PlanetViewer planet={planet} viewMode={viewMode} />
+          <div className="absolute left-5 top-5 z-10 w-[min(17rem,calc(100%-6rem))] sm:left-7 sm:top-7 sm:w-auto">
+            <PlanetViewModeControl
+              activeMode={viewMode}
+              hasMoons={hasMoons}
+              onModeChange={setViewMode}
+            />
+          </div>
           <p className="pointer-events-none absolute right-5 top-5 text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-sky-300/60 sm:right-7 sm:top-7">
             {String(planet.orderFromSun).padStart(2, "0")} / 08
           </p>
@@ -61,8 +81,15 @@ export function PlanetDetailPage({ planet }: PlanetDetailPageProps) {
             {planet.description}
           </p>
 
-          <PlanetStats planet={planet} />
-          <PlanetFacts planet={planet} />
+          {viewMode === "structure" ? (
+            <PlanetStructureInfo structure={structure} />
+          ) : (
+            <>
+              <PlanetStats planet={planet} />
+              <PlanetMoons planet={planet} />
+              <PlanetFacts planet={planet} />
+            </>
+          )}
           <PlanetNavigation body={planet} />
         </article>
       </div>

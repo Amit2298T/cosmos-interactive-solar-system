@@ -4,17 +4,23 @@ import { Suspense, useState } from "react";
 import { OrbitControls, PerspectiveCamera } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Earth } from "@/components/celestial/Earth";
+import { MoonSystem } from "@/components/celestial/MoonSystem";
 import { Planet } from "@/components/celestial/Planet";
 import { SpaceStarfield } from "@/components/celestial/SpaceStarfield";
 import { DetailContextBodies } from "@/components/planet/DetailContextBodies";
+import { PlanetStructureView } from "@/components/planet/PlanetStructureView";
 import { CosmosLoader } from "@/components/ui/CosmosLoader";
 import { getDetailContextKeyLightPosition } from "@/data/detailContext";
+import { getMoonsForPlanet } from "@/data/moons";
+import { getPlanetStructure } from "@/data/planetStructures";
 import { useCanvasDpr } from "@/hooks/useCompactViewport";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { CelestialBody } from "@/types/celestial";
+import type { PlanetViewMode } from "@/types/planetView";
 
 interface PlanetViewerProps {
   planet: CelestialBody;
+  viewMode?: PlanetViewMode;
 }
 
 function DetailLighting({
@@ -62,7 +68,27 @@ function DetailLighting({
   );
 }
 
-export function PlanetViewer({ planet }: PlanetViewerProps) {
+function StructureLighting({ radius }: { radius: number }) {
+  return (
+    <>
+      <hemisphereLight
+        color="#c2ced8"
+        groundColor="#302522"
+        intensity={0.38}
+      />
+      <directionalLight
+        color="#ffe0bd"
+        intensity={0.85}
+        position={[radius * 2.5, radius * 2.2, radius * 5]}
+      />
+    </>
+  );
+}
+
+export function PlanetViewer({
+  planet,
+  viewMode = "surface",
+}: PlanetViewerProps) {
   const [canvasReady, setCanvasReady] = useState(false);
   const [contextInteractionActive, setContextInteractionActive] =
     useState(false);
@@ -70,12 +96,31 @@ export function PlanetViewer({ planet }: PlanetViewerProps) {
   const dpr = useCanvasDpr();
   const isEarth = planet.slug === "earth";
   const radius = planet.visual.radius;
-  const cameraDistance = radius * (planet.visual.hasRings ? 7.5 : 4.6);
+  const surfaceCameraDistance =
+    radius * (planet.visual.hasRings ? 7.5 : 4.6);
+  const moons = getMoonsForPlanet(planet.slug);
+  const outerMoonOrbitRadius = moons.reduce(
+    (largestRadius, moon) =>
+      Math.max(largestRadius, moon.visual.orbitRadius),
+    0,
+  );
+  const moonSystemCameraDistance = Math.max(
+    surfaceCameraDistance * 1.25,
+    outerMoonOrbitRadius * 2.5,
+  );
+  const structureCameraDistance = radius * 5.8;
+  const cameraDistance =
+    viewMode === "moons"
+      ? moonSystemCameraDistance
+      : viewMode === "structure"
+        ? structureCameraDistance
+        : surfaceCameraDistance;
+  const structure = getPlanetStructure(planet.slug);
 
   return (
     <div
       className="relative h-full min-h-[22rem] overflow-hidden bg-[#030407] sm:min-h-[30rem] lg:min-h-[calc(100svh-8rem)]"
-      aria-label={`Interactive three-dimensional view of ${planet.name}`}
+      aria-label={`Interactive three-dimensional ${viewMode} view of ${planet.name}`}
       role="group"
     >
       <Canvas
@@ -97,6 +142,9 @@ export function PlanetViewer({ planet }: PlanetViewerProps) {
           planetId={planet.id}
           selectedRadius={radius}
         />
+        {viewMode === "structure" ? (
+          <StructureLighting radius={radius} />
+        ) : null}
         <Suspense fallback={null}>
           <SpaceStarfield />
           <DetailContextBodies
@@ -104,7 +152,9 @@ export function PlanetViewer({ planet }: PlanetViewerProps) {
             selectedPlanet={planet}
             selectedRadius={radius}
           />
-          {isEarth ? (
+          {viewMode === "structure" ? (
+            <PlanetStructureView radius={radius} structure={structure} />
+          ) : isEarth ? (
             <Earth
               pointerRotationEnabled={false}
               radius={radius}
@@ -114,13 +164,22 @@ export function PlanetViewer({ planet }: PlanetViewerProps) {
           ) : (
             <Planet planet={planet} autoRotate={!reducedMotion} />
           )}
+          {viewMode === "moons" && moons.length > 0 ? (
+            <MoonSystem
+              parentPlanetSlug={planet.slug}
+              reducedMotion={reducedMotion}
+              timeScale={0.55}
+            />
+          ) : null}
           <OrbitControls
             enabled={!contextInteractionActive}
             enableDamping={!reducedMotion}
             enablePan={false}
             enableZoom
             maxDistance={cameraDistance * 1.65}
+            maxPolarAngle={viewMode === "structure" ? 2.65 : undefined}
             minDistance={cameraDistance * 0.68}
+            minPolarAngle={viewMode === "structure" ? 0.35 : undefined}
             rotateSpeed={0.55}
             zoomSpeed={0.65}
           />

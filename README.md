@@ -1,338 +1,308 @@
-COSMOS — Interactive Solar System Explorer
+<div align="center">
 
-COSMOS is a cinematic, interactive 3D Solar System experience built with Next.js, TypeScript, React Three Fiber, Three.js, GSAP, and Tailwind CSS.
+# 🌌 COSMOS
 
-It combines scientifically inspired data with visually scaled 3D presentation so users can explore the Solar System without sacrificing readability or performance.
+### Interactive 3D Solar System Explorer
 
-Live Demo
+A cinematic, interactive Solar System experience built with **Next.js, TypeScript, React Three Fiber, Three.js, GSAP, and Tailwind CSS**.
 
-Live: https://cosmos-interactive-solar-system.vercel.app/
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel)](https://cosmos-interactive-solar-system.vercel.app/)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-3D-000000?style=for-the-badge&logo=threedotjs)
+![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?style=for-the-badge&logo=vercel)
 
-Overview
+</div>
 
-COSMOS was built as a portfolio-grade interactive web experience focused on modern frontend engineering, 3D rendering, motion design, responsive interaction, and scientific visualization.
+---
 
-The project includes a cinematic landing page, an animated Solar System journey, an interactive Overview mode, realistic planet textures, major moon systems, simulation controls, detailed planet pages, and simplified 3D internal-structure visualizations.
+## ✨ About
 
-Scientific values and visual scale are intentionally separated. Real planetary data is preserved in the data layer, while object sizes and orbit distances are visually scaled so the experience remains usable.
+**COSMOS** is a portfolio-grade interactive 3D Solar System experience designed to combine cinematic presentation with scientifically inspired simulation.
 
-Features
+The project allows users to explore the Sun, all eight planets, selected major moons, planetary motion, internal structure visualizations, and an interactive Solar System overview.
 
-Interactive 3D Solar System
+COSMOS focuses on:
 
-All 8 planets plus the Sun
+- modern frontend engineering
+- interactive 3D rendering
+- scientific visualization
+- responsive interaction
+- cinematic animation
+- performance-conscious WebGL development
 
-Planetary orbital motion around the Sun
+> Real scientific values are stored separately from visual scale. Planet sizes, orbit distances, camera distances, and animation speeds are intentionally compressed so the Solar System remains readable and explorable.
 
-Planet self-rotation
+---
 
-Axial tilt
+## 🚀 Live Demo
 
-Retrograde rotation for Venus and Uranus
+### [cosmos-interactive-solar-system.vercel.app](https://cosmos-interactive-solar-system.vercel.app/)
 
-Realistic planet textures
+---
 
-Textured Saturn rings
+## 📸 Screenshots
 
-Sun-based directional illumination
+### 🌌 Solar System Overview
 
-Milky Way environment background
+![COSMOS Solar System Overview](public/screenshots/overview.png)
 
-Sparse procedural starfield
+### 🌍 Earth Surface View
 
-Major moon systems
+![Earth Surface View](public/screenshots/earth.png)
 
-Moon orbital motion around parent planets
+### 🌙 Jupiter Moon System
 
-Simulation speed controls
+![Jupiter Moon System](public/screenshots/jupiter.png)
 
-Pause / 1× / 10× / 100× simulation modes
+### 🧬 Planet Structure View
 
-Free-hand Solar System camera rotation
+![Jupiter Structure View](public/screenshots/structure.png)
 
-Controlled zoom
+---
 
+## 🌍 Core Features
+
+| Feature | Description |
+|---|---|
+| 🪐 **Interactive Solar System** | Explore the Sun and all eight planets in a fully interactive 3D environment |
+| 🔄 **Planetary Orbits** | Planets continuously orbit the Sun using scientifically inspired relative speeds |
+| 🌐 **Planet Self-Rotation** | Every planet rotates around its own axis |
+| 📐 **Axial Tilt** | Approximate real axial tilt values are applied to each planet |
+| ↩️ **Retrograde Rotation** | Venus and Uranus preserve their unusual rotation direction |
+| 🎨 **Realistic Planet Textures** | Local 2K planetary textures replace simple fallback spheres |
+| ☀️ **Sun-Based Lighting** | Planet illumination originates from the Sun |
+| 💫 **Milky Way Environment** | A distant Milky Way texture and layered starfield provide depth |
+| 🌙 **Major Moon Systems** | Selected major moons orbit their parent planets |
+| ⏱️ **Simulation Controls** | Pause, 1×, 10×, and 100× simulation speeds |
+| 🖱️ **Free Camera Exploration** | Rotate and zoom around the Solar System Overview |
+| 🎯 **Reset View** | Restore the default Solar System camera position |
+| 🎬 **Cinematic Journey** | GSAP-powered scroll journey from the Sun through the planetary system |
+| 🌍 **Planet Detail Pages** | Dedicated routes for every planet |
+| 🌙 **Moon System Mode** | Explore featured moons and their orbital paths |
+| 🧬 **Structure Mode** | Interactive simplified 3D planetary cutaways |
+| 📱 **Responsive Design** | Optimized for desktop, tablet, and mobile |
+| ♿ **Reduced Motion** | Accessibility-aware motion handling |
+| 🚫 **Custom 404** | Invalid planet routes use a custom COSMOS not-found experience |
+
+---
+
+## 🌙 Featured Moon Systems
+
+COSMOS focuses on a curated set of important moons rather than rendering every known natural satellite.
+
+| Planet | Featured Moons |
+|---|---|
+| Earth | Moon |
+| Mars | Phobos, Deimos |
+| Jupiter | Io, Europa, Ganymede, Callisto |
+| Saturn | Titan, Enceladus |
+| Uranus | Titania, Oberon |
+| Neptune | Triton |
+
+**Mercury and Venus have no natural moons.**
+
+Earth's Moon uses a real texture map, while the remaining featured moons use lightweight material-based appearances designed to resemble their general visual character.
+
+---
+
+## 🔭 Planet Detail Modes
+
+Each planet detail page supports multiple interactive viewing modes.
+
+### Surface
+
+The default mode.
+
+Includes:
+
+- realistic planet texture
+- interactive 3D rotation
+- zoom controls
+- starfield
+- planet-specific lighting
+- atmosphere where applicable
+- Saturn rings
+- nearby contextual celestial bodies
+
+### Moon System
+
+Available for planets with featured moons.
+
+Displays:
+
+- parent planet
+- important moons
+- moon orbital paths
+- moon orbital animation
+- expanded camera framing
+
+Mercury and Venus display no moon system because they have no natural satellites.
+
+### Structure
+
+A simplified 3D sectional model showing planetary interior regions.
+
+#### Rocky planets
+
+Mercury, Venus, Earth, and Mars use variations of:
+
+- crust
+- mantle
+- metallic core
+- inner / outer core where appropriate
+
+#### Gas giants
+
+Jupiter and Saturn use conceptual regions such as:
+
+- atmosphere and clouds
+- molecular hydrogen / helium envelope
+- metallic hydrogen region
+- dense core region
+
+#### Ice giants
+
+Uranus and Neptune use:
+
+- atmosphere
+- icy mantle
+- rocky core
+
+> These structure views are conceptual educational visualizations and are not intended to represent exact physical layer boundaries.
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Framework | Next.js |
+| UI Library | React |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| 3D Rendering | Three.js |
+| React 3D Layer | React Three Fiber |
+| 3D Helpers | Drei |
+| Animation | GSAP |
+| Scroll Animation | ScrollTrigger |
+| Deployment | Vercel |
+
+---
+
+## 🧠 Engineering Highlights
+
+COSMOS was structured as a production-style frontend project instead of a single monolithic 3D scene.
+
+Key engineering decisions include:
+
+- typed planet data
+- typed moon data
+- typed planet-structure data
+- scientific values separated from visual configuration
+- reusable celestial components
+- reusable moon-system components
+- reusable structure visualization
+- centralized texture path configuration
+- local texture loading
+- cached texture usage
+- React Three Fiber ref-based animation
+- no per-frame React state updates for simulation motion
+- memoized geometry where practical
+- compact-device performance optimizations
+- reduced-motion accessibility
+- statically generated planet routes
+
+---
+
+## 📐 Scientific Data vs Visual Scale
+
+A literal-scale Solar System is impractical for a browser-based interactive experience.
+
+If the Sun and planets were rendered at exact relative scale:
+
+- Mercury would appear extremely small
+- inner planets would be difficult to distinguish
+- Neptune would be extremely far away
+- moon systems would become nearly invisible
+
+COSMOS therefore stores scientific values separately from presentation values.
+
+### Scientific values include
+
+- planet radius
+- diameter
+- mass
+- gravity
+- distance from the Sun
+- orbital period
+- rotation period
+- axial tilt
+- temperature
+- moon orbital data
+
+### Visual values include
+
+- rendered sphere radius
+- orbit radius
+- moon orbit radius
+- camera distance
+- animation duration
+- visual moon size
+
+This preserves scientific relationships while keeping the experience usable.
+
+---
+
+## 🔄 Simulation System
+
+### Planetary Orbits
+
+Planet orbital movement is based on real orbital periods, then compressed into visually useful durations.
+
+Inner planets orbit faster than outer planets.
+
+### Planet Rotation
+
+Planet self-rotation is derived from real rotation periods.
+
+The system preserves unusual rotation behavior for:
+
+- Venus
+- Uranus
+
+### Axial Tilt
+
+Each planet uses its approximate real axial tilt.
+
+Examples:
+
+- Earth ≈ 23.4°
+- Mars ≈ 25.2°
+- Saturn ≈ 26.7°
+- Uranus ≈ 97.8°
+
+Saturn's rings inherit Saturn's axial orientation.
+
+### Moon Motion
+
+Featured moons orbit their parent planets.
+
+The moon hierarchy allows moons to:
+
+- follow the parent planet around the Sun
+- orbit the parent planet independently
+- avoid inheriting the planet surface's self-spin
+
+---
+
+## ⏱️ Simulation Controls
+
+The Solar System Overview includes:
+
+```text
+Pause
+1×
+10×
+100×
 Reset View
-
-Cinematic GSAP scroll journey
-
-Interactive Solar System Overview
-
-Surface / Moon System / Structure detail modes
-
-Simplified 3D planetary structure cutaways
-
-Responsive desktop, tablet, and mobile layouts
-
-Touch interaction support
-
-Reduced-motion accessibility support
-
-Custom 404 page
-
-Static production build optimized for Vercel
-
-Major Moons Included
-
-Earth
-
-Moon
-
-Mars
-
-Phobos
-
-Deimos
-
-Jupiter
-
-Io
-
-Europa
-
-Ganymede
-
-Callisto
-
-Saturn
-
-Titan
-
-Enceladus
-
-Uranus
-
-Titania
-
-Oberon
-
-Neptune
-
-Triton
-
-Mercury and Venus have no natural moons.
-
-Planet Detail Modes
-
-Each planet detail page supports up to three interactive viewing modes.
-
-Surface
-
-Displays the textured 3D planet with the current lighting, atmosphere/rings where applicable, nearby contextual bodies, starfield, and interactive camera controls.
-
-Moon System
-
-Displays the planet with its featured moon system and orbital paths.
-
-Mercury and Venus show no moon system because they have no natural satellites.
-
-Structure
-
-Displays a simplified 3D sectional model of the planet's internal structure.
-
-Rocky planets use crust, mantle, and core-based models.
-
-Gas giants use simplified atmospheric, hydrogen-envelope, metallic-hydrogen, and dense-core regions.
-
-Ice giants use atmosphere, icy mantle, and rocky-core regions.
-
-These internal structures are conceptual visualizations rather than exact physical boundary models.
-
-Tech Stack
-
-Framework
-
-Next.js
-
-React
-
-TypeScript
-
-Styling
-
-Tailwind CSS
-
-3D
-
-Three.js
-
-React Three Fiber
-
-Drei
-
-Animation
-
-GSAP
-
-ScrollTrigger
-
-Deployment
-
-Vercel
-
-Architecture
-
-src/
-├── app/
-│   ├── planets/[slug]/
-│   ├── star/sun/
-│   └── ...
-├── components/
-│   ├── celestial/
-│   ├── planet/
-│   ├── solar-system/
-│   └── ui/
-├── data/
-│   ├── planets.ts
-│   ├── moons.ts
-│   ├── planetStructures.ts
-│   └── ...
-├── hooks/
-├── lib/
-│   ├── animations/
-│   └── three/
-└── types/
-
-Scientific Data vs Visual Scale
-
-COSMOS does not use literal astronomical scale for rendering.
-
-Actual planet radii, orbital periods, rotation periods, distances, temperatures, masses, gravity, and moon data are stored separately from the 3D visual configuration.
-
-Visual values such as planet radius, orbit radius, moon orbit radius, animation duration, and camera distance are intentionally compressed or scaled for readability.
-
-Simulation
-
-Planet Orbits
-
-Planet orbital motion is derived from real orbital periods, then compressed into visually useful animation durations.
-
-Planet Rotation
-
-Self-rotation is based on each planet's rotation period. Venus and Uranus preserve their unusual retrograde rotational behavior.
-
-Axial Tilt
-
-Planet meshes use their approximate real axial tilt values. Saturn's rings inherit Saturn's axial orientation.
-
-Moon Motion
-
-Featured moons orbit their parent planets while also inheriting the parent planet's translation around the Sun.
-
-Performance
-
-Performance-focused choices include:
-
-local 2K texture assets
-
-controlled device pixel ratio
-
-reduced star counts on compact devices
-
-lightweight moon materials
-
-no heavy post-processing pipeline
-
-memoized geometry where appropriate
-
-direct ref-based Three.js animation
-
-no per-frame React state updates
-
-reduced-motion support
-
-static generation for planet pages
-
-Routes
-
-/
-/?mode=overview
-/star/sun
-/planets/mercury
-/planets/venus
-/planets/earth
-/planets/mars
-/planets/jupiter
-/planets/saturn
-/planets/uranus
-/planets/neptune
-
-Run Locally
-
-npm install
-npm run dev
-
-Open:
-
-http://localhost:3000
-
-Production Validation
-
-npm run lint
-npx tsc --noEmit
-npm run build
-
-Screenshots
-
-Recommended paths:
-
-public/screenshots/
-├── hero.png
-├── overview.png
-├── journey.png
-├── earth-surface.png
-├── jupiter-moons.png
-├── structure-view.png
-└── mobile.png
-
-Hero
-
-
-
-Solar System Overview
-
-
-
-Planet Detail
-
-
-
-Moon System
-
-
-
-Structure Mode
-
-
-
-Mobile
-
-
-
-Asset & Scientific Credits
-
-Key visual/reference sources include:
-
-Solar System Scope texture resources
-
-NASA planetary imagery and educational resources
-
-NASA Earth Observatory / Blue Marble imagery
-
-NASA / Solar Dynamics Observatory references for the Sun
-
-The Sun's visible surface is rendered procedurally in the application rather than using the downloaded flat solar image as a sphere texture.
-
-Please retain attribution for third-party texture assets according to the source terms under which they were downloaded.
-
-Deployment
-
-https://cosmos-interactive-solar-system.vercel.app/
-
-Author
-
-Amit Thombare
-
-Full-stack developer focused on JavaScript, TypeScript, React, Next.js, Node.js, SQL, and interactive web experiences.
-
-Built as a portfolio project to explore modern 3D web development, scientific visualization, responsive interaction, and production-ready frontend architecture.
